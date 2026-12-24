@@ -8,8 +8,7 @@ __pycache__/
 .streamlit/secrets.toml
 /data/*
 /outputs/
-/reports/*
-!/reports/demo-analysis.md
+/reports/
 *.xlsx
 !/data/synthetic-offers.xlsx
 *.xls

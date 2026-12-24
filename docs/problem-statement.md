@@ -1,6 +1,6 @@
 # Project brief
 
-[Airfare Monitor](../README.md) / [Demo analysis](../reports/demo-analysis.md) / [Sample workbook](../data/synthetic-offers.xlsx)
+[Airfare Monitor](../README.md) / [Demo analysis](analysis.md) / [Sample workbook](../data/synthetic-offers.xlsx)
 
 ## The decision
 
@@ -51,6 +51,6 @@ Use native Excel dates and times or ISO-formatted strings without timezone offse
 - The market view counts complete schedules once, even when several agencies list them repeatedly.
 - A comparison must retain its reference ID and price when a filter hides the other agency.
 - Coverage and flag rates use separate denominators. An offer without a valid comparison stays unassessed.
-- Anyone can reproduce the [worked example](../reports/demo-analysis.md) using the supplied workbook or built-in demo.
+- Anyone can reproduce the [worked example](analysis.md) using the supplied workbook or built-in demo.
 
 The data contain no fare rules, baggage allowance, inventory confirmation or completed transactions. A reviewer would need additional evidence before attributing a price difference to an agency's conduct.

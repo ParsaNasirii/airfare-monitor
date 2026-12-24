@@ -1,6 +1,6 @@
 # Airfare review findings
 
-[Airfare Monitor](../README.md) / [Project brief](../docs/problem-statement.md) / [Synthetic workbook](../data/synthetic-offers.xlsx)
+[Airfare Monitor](../README.md) / [Project brief](problem-statement.md) / [Synthetic workbook](../data/synthetic-offers.xlsx)
 
 **Check the comparison price before escalating a large gap.** Of 65 offers flagged for a price gap, 37 fell inside the statistical limits for their route and cabin. For every one of those 37, the other agency's unusually low price explains why the gap was so large.
 
@@ -8,7 +8,7 @@ This report uses a deterministic simulation of May 2026 listings. It demonstrate
 
 ## Two offers with a 103% gap
 
-![Two synthetic comparisons for THR to MHD economy. The high outlier on 14 May is Birch at 12.20. The low outlier on 16 May is Atlas at 2.95.](../docs/price-comparison.svg)
+![Two synthetic comparisons for THR to MHD economy. The high outlier on 14 May is Birch at 12.20. The low outlier on 16 May is Atlas at 2.95.](images/price-comparison.svg)
 
 Both pairs cover economy listings for flight AX 100 from THR to MHD. Within each pair, the agencies were observed ten minutes apart. The full route and cabin group contains 147 observations with a median of **5.60 million toman**. Its lower and upper statistical limits are approximately **4.51** and **6.93**.
 
@@ -19,7 +19,13 @@ Both pairs cover economy listings for flight AX 100 from THR to MHD. Within each
 
 The gap is the difference between the offer and the reference, divided by the reference. On 16 May, a third agency, Cedar, offered the same flight and cabin for 6.10 million toman. That listing also triggered a gap against D0265. Looking up the common reference once can explain both alerts.
 
-**How to reproduce this view.** In the [dashboard](../README.md#walk-through-a-price-review), select Birch, THR to MHD and Economy. The 49 visible observations include both gap flags. Switch the agency to Atlas to inspect D0265 among the low anomalies. The route and cabin limits stay fixed throughout.
+### Dashboard filters
+
+[Start the dashboard](../README.md#quick-start) and leave both date ranges unchanged. Select **THR → MHD**, **Birch** and **Economy**. Of the 49 visible listings, two exceed the gap threshold. Only D0185 also exceeds the upper statistical limit.
+
+![The filtered dashboard shows D0266 and D0185 in the price gap table and D0185, D0053 and D0212 in the anomaly table.](images/review.png)
+
+Switch the agency to **Atlas** to find D0265 among the low outliers. The app computes matches and statistical limits before applying filters, so changing the selection preserves the original references.
 
 ## What the two checks catch
 
@@ -37,7 +43,9 @@ The agency check compares the lowest other-agency quote within 60 minutes for th
 
 ## Prices by time to departure
 
-![Demo agency medians and interquartile ranges alongside a lead-time chart with seven intervals](../screenshots/pricing.png)
+Select **Reset Filters** to restore the full sample. The dots on the left show agency medians. The bars and shaded band show the middle 50% of prices.
+
+![Demo agency medians and interquartile ranges alongside a lead-time chart with seven intervals](images/pricing.png)
 
 The median rises from 6.20 million toman in the earliest interval to 8.50 million in the latest, a **37.1%** difference. The pattern includes two dips. The median for 48–72 hours is lower than for 72–120 hours, and the same is true for 12–24 hours versus 24–48 hours.
 
