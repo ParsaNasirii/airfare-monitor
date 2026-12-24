@@ -1,10 +1,12 @@
 from datetime import datetime, time
+from pathlib import Path
 
 import pandas as pd
 import pytest
 from openpyxl import Workbook
 
 from src.data_loader import load_tickets
+from src.preprocessing import prepare_data
 
 
 HEADERS = [
@@ -75,6 +77,13 @@ def test_load_tickets_reports_and_preserves_unexpected_columns(write_workbook):
     with pytest.warns(UserWarning, match=r"Unexpected columns.*note"):
         df = load_tickets(write_workbook(headers=[*HEADERS, "note"]))
     assert df.columns.tolist() == [*HEADERS, "note"]
+
+
+def test_sample_workbook_matches_the_dashboard_demo():
+    path = Path(__file__).resolve().parents[1] / "data" / "synthetic-offers.xlsx"
+    sample = prepare_data(load_tickets(path))
+    demo = prepare_data(load_tickets())
+    pd.testing.assert_frame_equal(sample, demo, check_dtype=False, check_exact=True)
 
 
 def test_demo_round_trips_through_tickets_worksheet(tmp_path):

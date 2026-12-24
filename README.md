@@ -1,86 +1,116 @@
 # Airfare Monitor
 
-Compare airfare listings across agencies, explore prices by time to departure, and flag unusually high or low offers for review.
+**When one agency quotes twice as much as another, which offer deserves a closer look?**
 
-The **Streamlit dashboard** and **Python command-line tool** share the same pandas analysis. Both run on a [synthetic dataset](src/demo.py) by default. You can also supply a local Excel workbook.
+Airfare Monitor compares listings for the same flight, checks each price against its route and cabin, and shows how offers vary with time to departure. Explore the results in Streamlit or export the analysis as CSV tables and interactive Plotly charts.
 
-## Try the demo
+[Try the demo](#quick-start) · [Read the findings](reports/demo-analysis.md) · [Download the sample workbook](https://raw.githubusercontent.com/ParsaNasirii/airfare-monitor/main/data/synthetic-offers.xlsx) · [Explore the project brief](docs/problem-statement.md)
 
-From the repository root, use Python 3.12 and a virtual environment.
+![Streamlit dashboard showing date and route filters, six market metrics, observed schedules by route and the number of distinct prices per flight and cabin](screenshots/overview.png)
+
+*The demo runs locally with 1,050 synthetic listings across 25 schedules, five directed routes, three agencies and two cabins. Each row represents an advertised offer. Sales and seat availability are unknown.*
+
+## One route, two very different explanations
+
+On two departures from Tehran to Mashhad, Birch quoted about 103% more than Atlas. On the first departure, Birch’s price was unusually high. On the second, Atlas’s price was unusually low.
+
+![On 14 May the Birch price of 12.20 million toman is unusually high. On 16 May the Atlas price of 2.95 million is unusually low.](docs/price-comparison.svg)
+
+Across the demo, **37 of 65** offers flagged for a large price gap fell inside the statistical limits for their route and cabin. In all 37 cases, the cheapest comparison offer was unusually low. Reviewing both sides of a match helps explain why a listing was flagged.
+
+[See the full breakdown, sensitivity checks and limitations →](reports/demo-analysis.md)
+
+## Quick start
+
+Use **Python 3.12**. The demo works without an API key or a separate dataset.
 
 ```bash
+git clone https://github.com/ParsaNasirii/airfare-monitor.git
+cd airfare-monitor
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-On Windows PowerShell, create the environment with `py -3.12 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`.
+<details>
+<summary>Windows PowerShell setup</summary>
 
-### Follow one offer through both checks
+After cloning the repository, run these commands from its root.
 
-The demo contains 1,050 fictional listings across five directed routes. Filter **Agency** to `Birch`, **Directed Route** to `THR -> MHD`, and **Cabin** to `Economy`. Find record **D0185** in the two review tables.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
-| Question | Reference for D0185 | What the dashboard shows |
-| --- | --- | --- |
-| What did another agency quote for the same flight? | Atlas listed D0184 ten minutes later at 6.0 million toman. | Birch quoted 12.2 million toman, a 103.33% gap. |
-| Is the price unusual for this route and cabin? | The median across 147 economy listings was 5.6 million toman. | The offer exceeds the upper statistical fence. |
+</details>
 
-The charts reflect your filters. The review tables keep the original comparison prices and group statistics, so the Atlas reference stays visible even when you select only Birch.
+## Walk through a price review
+
+1. Open the local address printed by Streamlit. Leave both date ranges at their defaults.
+2. Select **THR → MHD** under Directed Route, **Birch** under Agency and **Economy** under Cabin.
+3. Scroll to **Price gaps and statistical anomalies**. The selection contains 49 offers. Compare records `D0185` and `D0266` in the first table with the records in the second.
+
+![Filtered dashboard showing two agency price gaps and three statistical anomalies among 49 Birch economy listings](screenshots/review.png)
+
+**Why is Atlas still visible?** Filters change the displayed offers and descriptive charts. The app computes matches and statistical limits before filtering, so the reference price stays available even when its agency is outside the selection.
+
+## Explore prices by time to departure
+
+Select **Reset Filters** to see all agencies. The dots on the left show agency medians. The bars and shaded band show the middle 50% of prices. The line on the right connects the median prices for seven time intervals.
+
+![Agency price distributions beside a lead-time chart showing the median and quartiles for seven intervals before departure](screenshots/pricing.png)
+
+The demo median moves from 6.20 million toman at least five days out to 8.50 million in the final six hours. The [generator](src/demo.py) builds in a late-booking premium. These figures illustrate the method and cannot establish when to buy a ticket.
 
 ## Run the analysis offline
 
+From the activated environment, run either command. Both produce the same analytical results. The raw column profile records different pandas types for the flight date and three identifier columns when Excel supplies the input.
+
 ```bash
 python run_analysis.py
+python run_analysis.py --input data/synthetic-offers.xlsx
 ```
 
-The command writes 11 CSV tables and five standalone Plotly charts to `outputs/`. Open the HTML files in a browser. Each run replaces the previous files with the same names.
+The command writes **11 CSV tables and five standalone HTML charts** to `outputs/`. Open the charts in a browser. Each run replaces files with the same names, so save any results you want to keep elsewhere.
 
-| Explore | Start with |
+| Question | Where to start in `outputs/` |
 | --- | --- |
-| Missing values and price percentiles | `column_profile.csv`, `price_statistics.csv` |
-| Matched listings and sensitivity to time windows and price thresholds | `price_gap_candidates.csv`, `price_gap_sensitivity.csv` |
-| Market, route and normalized prices by lead time | `market_price_trend.html`, `route_price_trends.html`, `normalized_price_trend.html` |
-| Outlier scores and individual listings within their groups | `anomaly_scores.html`, `anomaly_examples.html` |
+| Which fields are missing or inconsistent? | `column_profile.csv`, `price_statistics.csv` |
+| Which offers exceed their reference price by at least 30%? | `price_gap_candidates.csv`, `price_gap_sensitivity.csv` |
+| How do prices vary by lead time? | `market_price_trend.html`, `route_price_trends.html`, `normalized_price_trend.html` |
+| How unusual is an offer within its group? | `anomaly_scores.html`, `anomaly_examples.html`, `anomaly_group_summary.csv` |
 
-## Use your own data
+## Use your own workbook
 
-Pass the path to a local `.xlsx` file. Streamlit needs the extra `--` before the application arguments.
+Copy the [sample workbook](data/synthetic-offers.xlsx) to `data/offers.xlsx` and replace its example records. Keep the `Tickets` sheet and header row. The [input guide](docs/problem-statement.md#workbook-fields) covers all 13 fields, units and formats.
 
 ```bash
 python -m streamlit run app.py -- --input data/offers.xlsx
 python run_analysis.py --input data/offers.xlsx
 ```
 
-The `Tickets` sheet must contain these headers. Keep the spelling of `Agancy` for compatibility with the [workbook reader](src/data_loader.py).
+The extra `--` passes the workbook path to the Streamlit app. Input files are read in memory and left unchanged. Only the synthetic example is tracked under `data/`. Keep private observations out of that file.
 
-```text
-flight_date, dep_time, arr_time, flight_Num, id, crawled_at, Agancy, origin, dest, price, cabin, aircraft, Airline_Code
-```
+## How the analysis works
 
-Use a unique, nonempty `id` per observation. Store prices as numbers in Iranian rials (IRR). The dashboard displays millions of toman, with 10,000,000 IRR per displayed unit. Use Excel dates and times or ISO-formatted strings without time zones. All timestamps must share a common clock.
+| Step | Rule | Implementation |
+| --- | --- | --- |
+| Identify schedules | Match airline, flight number, date, origin, destination and departure time. Count distinct complete schedules. | [Preparation](src/preprocessing.py) |
+| Compare agencies | Find the lowest price from another agency for the same schedule and cabin within 60 minutes in either direction. Flag gaps of at least 30%. | [Price matching](src/price_gaps.py) |
+| Detect unusual offers | Compare log prices within each directed route and cabin using 1.5 times the interquartile range. Require 20 or more eligible observations and a positive spread. | [Anomaly detection](src/anomalies.py) |
+| Summarize lead time | Report medians and quartiles in seven intervals. Normalize each eligible price by its route, cabin and agency group's median. | [Price trends](src/price_trends.py) |
+| Filter results | Recalculate descriptive metrics and keep the original price references for review. | [Dashboard metrics](src/metrics.py) |
 
-The input workbook stays unchanged. Keep your workbooks and exports local. The repository ignores `data/`, `outputs/` and Excel files.
+Both price checks and the lead-time analysis require a positive, finite price and an observation strictly before departure. The normalized trend uses groups with at least 20 listings across two or more intervals. A flag is a prompt to examine fare terms, availability and timing. It cannot establish a regulatory violation.
 
-## How to interpret the results
+## Development
 
-Each row represents an observed offer. Listings alone cannot tell us how many tickets sold, how many seats were available, or whether a flight departed. Both screening methods flag records for review. A flag alone cannot establish a regulatory violation.
-
-- **[Schedule matching](src/preprocessing.py)** uses airline, flight number, flight date, origin, destination and departure time. The dashboard counts distinct complete schedules. A return trip is a separate route.
-- **[Agency comparison](src/price_gaps.py)** finds the lowest offer from a different agency for the same schedule and cabin within 60 minutes in either direction. A gap of at least 30% triggers a flag. Fare conditions may differ.
-- **[Contextual anomalies](src/anomalies.py)** use the natural log of prices within each directed route and cabin. Groups need at least 20 eligible observations and a positive interquartile range (IQR). Prices outside the quartiles by more than 1.5 IQRs are flagged. A very small IQR can amplify scores.
-- **[Lead-time trends](src/price_trends.py)** compare medians and quartiles across seven intervals. The normalized index divides each price by its route, cabin and agency group's median, using groups with at least 20 observations across two or more intervals. Changes in the mix of listings can affect the trend.
-
-Both screening methods and the lead-time analysis require a positive, finite price and an observation strictly before departure. The dashboard reports flag rates among assessable observations and shows coverage separately.
-
-## Tests
+[Streamlit](app.py) and the [batch command](run_analysis.py) share the same pandas functions in [src/](src/). The [pytest suite](tests/) checks the workbook against the built-in demo, exercises threshold boundaries and verifies dashboard filters and fixed references.
 
 ```bash
 python -m pytest -q
 ```
 
-The [test suite](tests/) covers workbook parsing, data preparation, matching boundaries, outlier detection, lead-time calculations and dashboard filters.
-
-## Author
-
-[Parsa Nasiri](https://github.com/ParsaNasirii)
+Built by [Parsa Nasiri](https://github.com/ParsaNasirii) with Python, pandas, NumPy, Streamlit, Plotly and openpyxl.

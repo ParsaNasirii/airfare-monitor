@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="398" viewBox="0 0 1120 398" role="img" aria-labelledby="title description">
+  <title id="title">Two price gaps of 103% on the same route</title>
+  <desc id="description">For 14 May, Birch at 12.20 is above the upper fence. For 16 May, Birch at 6.00 is within the fences and Atlas at 2.95 is below the lower fence. All prices are synthetic, in million toman.</desc>
+  <rect width="1120" height="398" rx="18" fill="#102c3c"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#f3fafb">
+    <text x="42" y="47" font-size="16" letter-spacing="2.1" font-weight="bold" fill="#80d8cf">THR → MHD   /   ECONOMY</text>
+    <text x="1078" y="47" text-anchor="end" font-size="17" fill="#bdd3df">Synthetic offers in million toman</text>
+    <text x="42" y="94" font-size="34" font-weight="bold">Two nearly identical gaps. Which price stands out?</text>
+    <rect x="498.8" y="122" width="154.7" height="189" fill="#1d525a" rx="7"/>
+    <g stroke="#426071" stroke-width="1">
+      <path d="M210 125V311 M338 125V311 M466 125V311 M594 125V311 M722 125V311 M850 125V311 M978 125V311"/>
+      <path d="M210 311H1074"/>
+    </g>
+    <g font-size="17" fill="#bed5df" text-anchor="middle">
+      <text x="210" y="338">0</text><text x="338" y="338">2</text>
+      <text x="466" y="338">4</text><text x="594" y="338">6</text>
+      <text x="722" y="338">8</text><text x="850" y="338">10</text>
+      <text x="978" y="338">12</text>
+    </g>
+    <g font-size="21" font-weight="bold">
+      <text x="42" y="177">14 May</text><text x="42" y="270">16 May</text>
+    </g>
+    <g fill="#bed5df" font-size="17">
+      <text x="42" y="201">+103.33%</text><text x="42" y="294">+103.39%</text>
+    </g>
+    <path d="M594 182H990.8 M398.8 275H594" stroke="#b6d5de" stroke-width="3"/>
+    <g fill="#86e4d8"><circle cx="594" cy="182" r="9"/><circle cx="594" cy="275" r="9"/></g>
+    <g fill="#ffb772"><path d="M990.8 169l13 13-13 13-13-13Z M398.8 262l13 13-13 13-13-13Z"/></g>
+    <g font-size="19" font-weight="bold" text-anchor="middle">
+      <text x="594" y="157">Atlas 6.00</text><text x="990.8" y="157" fill="#ffbf82">Birch 12.20</text>
+      <text x="398.8" y="250" fill="#ffbf82">Atlas 2.95</text><text x="594" y="250">Birch 6.00</text>
+    </g>
+    <rect x="42" y="360" width="19" height="19" rx="3" fill="#1d525a" stroke="#80d8cf"/>
+    <text x="74" y="376" font-size="17" fill="#d2e3eb">Between the statistical fences (4.51 to 6.93)</text>
+    <path d="M610 360l10 10-10 10-10-10Z" fill="#ffb772"/>
+    <text x="634" y="376" font-size="17" fill="#d2e3eb">Outside the fences</text>
+    <text x="1078" y="376" text-anchor="end" font-size="17" fill="#bdd3df">147 listings</text>
+  </g>
+</svg>

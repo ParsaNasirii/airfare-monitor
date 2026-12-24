@@ -6,10 +6,12 @@ __pycache__/
 .env
 .env.*
 .streamlit/secrets.toml
-/data/
+/data/*
 /outputs/
-/reports/
+/reports/*
+!/reports/demo-analysis.md
 *.xlsx
+!/data/synthetic-offers.xlsx
 *.xls
 *.csv
 *.docx
